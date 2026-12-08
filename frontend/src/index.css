@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-950: #021517;
+  --color-bg-900: #031E20;
+  --color-bg-800: #082C2D;
+  --color-footer: #021315;
+  --color-accent: #27D9B4;
+  --color-accent-300: #7DF0D7;
+  --color-accent-600: #0F7B6C;
+  --color-accent-700: #0B6357;
+  --color-card: #082C2D;
+  --color-card-border: #1C4E50;
+  --color-panel: #073234;
+  --color-panel-border: #195E5B;
+  --color-divider: #1D5D5A;
+  --color-text: #F4F8F7;
+  --color-text-muted: #B8CECC;
+  --color-screen: #EDF2F4;
+  --color-sidebar: #07191E;
+  --color-screen-ink: #102A30;
+  --color-screen-muted: #4A666D;
+  --color-screen-highlight: #CBECE5;
+  --color-alert: #F9D9DD;
+  --color-alert-ink: #D93848;
+
+  --color-brand: #0F7B6C;
+  --color-brand-dark: #09584E;
+  --color-brand-light: #E4F5F1;
+  --color-ink: #102A32;
+  --color-muted: #4C6569;
+  --color-canvas: #FCFEFD;
+  --color-line: #D8E4E1;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  color: var(--color-text);
+  background: var(--color-bg-900);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-bg-900);
+  color: var(--color-text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
