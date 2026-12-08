@@ -14,9 +14,12 @@ function Footer() {
       <h2 className="sr-only" id="rodape-titulo">
         {rodape.tituloAcessivel}
       </h2>
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-6 px-5 py-8 sm:px-8 md:flex-row lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-6 px-5 py-8 sm:px-8 md:relative md:flex-row lg:px-10">
         <Logo tamanho="padrao" variante="escura" />
-        <nav aria-label={rodape.tituloAcessivel}>
+        <nav
+          aria-label={rodape.tituloAcessivel}
+          className="md:absolute md:left-1/2 md:-translate-x-1/2"
+        >
           <ul className="flex flex-wrap items-center justify-center gap-6 border-y border-divider/60 py-3 sm:gap-8 sm:border-x sm:border-y-0 sm:px-8">
             {rodape.links.map((link) => {
               const ehGithub = link.texto === 'GitHub'
@@ -44,9 +47,6 @@ function Footer() {
             })}
           </ul>
         </nav>
-        <p className="max-w-sm text-center text-sm text-text-muted md:text-right">
-          {rodape.frase}
-        </p>
       </div>
     </footer>
   )

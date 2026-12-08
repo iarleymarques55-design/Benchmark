@@ -21,13 +21,18 @@ function Logo({
   decorativo = false,
   tamanho = 'padrao',
 }: LogoProps) {
-  const maskId = `logo-shield-mask-${useId().replace(/:/g, '')}`
+  const uid = useId().replace(/:/g, '')
+  const maskId = `logo-shield-mask-${uid}`
+  const gradId = `logo-shield-grad-${uid}`
   const corTexto = variante === 'clara' ? 'text-ink' : 'text-text'
   const corFoco =
     variante === 'clara'
       ? 'focus-visible:outline-brand'
       : 'focus-visible:outline-accent'
-  const corIcone = variante === 'clara' ? 'text-brand' : 'text-accent'
+  const corIcone =
+    variante === 'clara'
+      ? 'text-brand'
+      : 'text-accent drop-shadow-[0_0_10px_rgba(39,217,180,0.3)]'
 
   const conteudo = (
     <>
@@ -38,10 +43,14 @@ function Logo({
         viewBox="0 0 64 64"
       >
         <defs>
+          <linearGradient id={gradId} x1="12" x2="52" y1="8" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stopColor={variante === 'clara' ? '#149B88' : '#8CF6E0'} />
+            <stop offset="1" stopColor={variante === 'clara' ? '#09584E' : '#1BC5A3'} />
+          </linearGradient>
           <mask id={maskId}>
             <rect fill="white" height="64" width="64" x="0" y="0" />
             <path
-              d="m26 42 6.5 6.5L56 25"
+              d="m27 42.5 6 6L55 26.5"
               stroke="black"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -50,30 +59,30 @@ function Logo({
           </mask>
         </defs>
         <path
-          d="M32 5.5 53 13.5v14.2c0 12.6-8.4 22.8-21 30.3C19.4 50.5 11 40.3 11 27.7V13.5l21-8Z"
-          fill="currentColor"
-          fillOpacity="0.1"
+          d="M32 6 52 13.5v14.2c0 12.4-8.2 22.3-20 29.8C20.2 50 12 40.1 12 27.7V13.5L32 6Z"
+          fill={`url(#${gradId})`}
+          fillOpacity="0.14"
         />
         <path
-          d="M32 5.5 53 13.5v14.2c0 12.6-8.4 22.8-21 30.3C19.4 50.5 11 40.3 11 27.7V13.5l21-8Z"
+          d="M32 6 52 13.5v14.2c0 12.4-8.2 22.3-20 29.8C20.2 50 12 40.1 12 27.7V13.5L32 6Z"
           mask={`url(#${maskId})`}
-          stroke="currentColor"
+          stroke={`url(#${gradId})`}
+          strokeLinejoin="round"
+          strokeWidth="3.8"
+        />
+        <path
+          d="m24 21.5-5.5 5.5 5.5 5.5m16-11 5.5 5.5-5.5 5.5m-5.2-13.2-5.6 15.4"
+          stroke={`url(#${gradId})`}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="3.2"
+        />
+        <path
+          d="m27 42.5 6 6L55 26.5"
+          stroke={`url(#${gradId})`}
+          strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="4.2"
-        />
-        <path
-          d="m24.5 22-6.2 6.2 6.2 6.2m15-12.4 6.2 6.2-6.2 6.2m-4.8-14.6-5.4 16.8"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="3.5"
-        />
-        <path
-          d="m26.5 42 6 6L55 25.5"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="4.4"
         />
       </svg>
       {!compacto && (

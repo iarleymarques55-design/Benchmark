@@ -1,9 +1,7 @@
-import { ExternalLink, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { GITHUB_URL } from '../../content/links'
-import { conteudoLanding, linksDoMenu } from '../../content/landing'
+import { conteudoLanding, linksDoMenu, rotas } from '../../content/landing'
 import Botao from '../ui/Botao'
-import IconeGitHub from '../ui/IconeGitHub'
 import Logo from '../ui/Logo'
 
 function Navbar() {
@@ -51,17 +49,19 @@ function Navbar() {
             ))}
           </div>
 
-          <div className="hidden shrink-0 md:flex lg:justify-self-end">
+          <div className="hidden shrink-0 items-center gap-3 md:flex lg:justify-self-end">
             <Botao
               className="min-h-10 whitespace-nowrap px-4 py-2 text-sm"
-              href={GITHUB_URL}
-              rel="noopener noreferrer"
-              target="_blank"
+              href={rotas.painel}
               variante="contornado"
             >
-              <IconeGitHub className="size-4" />
-              {conteudoLanding.nav.github}
-              <ExternalLink aria-hidden="true" className="size-3.5 opacity-80" />
+              Login
+            </Botao>
+            <Botao
+              className="min-h-10 whitespace-nowrap px-4 py-2 text-sm"
+              href={rotas.painel}
+            >
+              Cadastrar
             </Botao>
           </div>
 
@@ -106,16 +106,23 @@ function Navbar() {
                 {link.texto}
               </a>
             ))}
-            <a
-              className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/35 px-3 text-sm font-semibold text-text hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
-              href={GITHUB_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <IconeGitHub className="size-4" />
-              {conteudoLanding.nav.github}
-              <ExternalLink aria-hidden="true" className="size-3.5" />
-            </a>
+            <div className="mt-2 flex flex-col gap-2">
+              <Botao
+                className="min-h-11 w-full justify-center text-sm"
+                href={rotas.painel}
+                onClick={() => setMenuAberto(false)}
+                variante="contornado"
+              >
+                Login
+              </Botao>
+              <Botao
+                className="min-h-11 w-full justify-center text-sm"
+                href={rotas.painel}
+                onClick={() => setMenuAberto(false)}
+              >
+                Cadastrar
+              </Botao>
+            </div>
           </div>
         </div>
       </header>

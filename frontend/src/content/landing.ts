@@ -150,10 +150,10 @@ export const conteudoLanding = {
   },
   rodape: {
     tituloAcessivel: 'Links e informações do Benchmark',
-    frase: 'Construindo testes mais confiáveis, juntos.',
     links: [
       { texto: 'GitHub', href: GITHUB_URL },
       { texto: 'Documentação', href: DOCS_URL },
+      { texto: 'Política de Privacidade', href: '#politica-de-privacidade' },
     ] satisfies LinkDaPagina[],
   },
   painel: {
