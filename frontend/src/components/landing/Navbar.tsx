@@ -18,13 +18,13 @@ function Navbar() {
   return (
     <>
       <a
-        className="sr-only z-[60] rounded bg-bg-950 p-3 text-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-2 focus-visible:outline-accent"
+        className="sr-only z-[60] rounded bg-bg-950 p-3 text-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-2 focus-visible:outline-mark"
         href={conteudoLanding.nav.pularConteudoHref}
       >
         {conteudoLanding.nav.pularConteudo}
       </a>
       <header
-        className="fixed inset-x-0 top-0 z-50 border-b border-accent/15 bg-bg-950/90 backdrop-blur-md"
+        className="fixed inset-x-0 top-0 z-50 border-b border-text/10 bg-bg-900 opacity-[var(--site,1)]"
         onKeyDown={fecharMenuComEscape}
       >
         <nav
@@ -38,7 +38,7 @@ function Navbar() {
           <div className="hidden items-center gap-5 md:flex lg:gap-9 lg:justify-self-center">
             {linksDoMenu.map((link) => (
               <a
-                className="whitespace-nowrap rounded-sm text-sm font-medium text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:text-[15px]"
+                className="whitespace-nowrap rounded-sm text-sm font-medium text-text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mark lg:text-[15px]"
                 href={link.href}
                 key={link.href}
                 rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
@@ -73,7 +73,7 @@ function Navbar() {
                 ? conteudoLanding.nav.fecharMenu
                 : conteudoLanding.nav.abrirMenu
             }
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/30 bg-bg-800/60 px-3 text-sm font-semibold text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-text-muted/45 bg-bg-900 px-3 text-sm font-semibold text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark md:hidden"
             onClick={() => setMenuAberto((aberto) => !aberto)}
             ref={botaoMenu}
             type="button"
@@ -89,14 +89,14 @@ function Navbar() {
           </button>
         </nav>
         <div
-          className="border-t border-accent/15 bg-bg-950 px-5 py-4 shadow-xl md:hidden"
+          className="border-t border-text/10 bg-bg-950 px-5 py-4 shadow-xl md:hidden"
           hidden={!menuAberto}
           id="menu-mobile"
         >
           <div className="mx-auto flex max-w-[1360px] flex-col gap-1">
             {linksDoMenu.map((link) => (
               <a
-                className="rounded-lg px-3 py-3 text-sm font-medium text-text hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent"
+                className="rounded-md px-3 py-3 text-sm font-medium text-text hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-mark"
                 href={link.href}
                 key={link.href}
                 onClick={() => setMenuAberto(false)}

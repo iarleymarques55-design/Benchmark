@@ -1,16 +1,3 @@
-import {
-  BarChart3,
-  Code2,
-  Cpu,
-  Database,
-  LayoutDashboard,
-  Search,
-  ShieldCheck,
-  User,
-  Wrench,
-  Zap,
-  type LucideIcon,
-} from 'lucide-react'
 import { DOCS_URL, GITHUB_URL, TECH_URL } from './links'
 
 export type LinkDaPagina = {
@@ -18,23 +5,10 @@ export type LinkDaPagina = {
   href: string
 }
 
-export type Camada = {
-  numero: number
-  titulo: string
-  descricao: string
-  icone: LucideIcon
-}
-
 export type ItemDoMenu = {
   texto: string
   href: string
   target?: '_blank'
-}
-
-export type Beneficio = {
-  titulo: string
-  descricao: string
-  icone: LucideIcon
 }
 
 export const rotas = {
@@ -65,88 +39,34 @@ export const conteudoLanding = {
       { texto: 'Benefícios', href: '#beneficios' },
     ] satisfies ItemDoMenu[],
   },
+  entrada: {
+    pular: 'Pular entrada',
+  },
   hero: {
-    selo: 'Testes de interface mais inteligentes',
     tituloId: 'titulo-principal',
-    chamadaInicio: 'Testes que ',
-    chamadaDestaque: 'se consertam',
-    chamadaFim: ' sozinhos.',
+    titulo: 'Testes que se\u00a0consertam sozinhos.',
     descricao:
       'Compare o Playwright comum com um motor de reparo que sugere correções quando os seletores falham, e veja o impacto real disso em um benchmark reproduzível.',
-    botaoPrincipal: 'Conheça o projeto',
-    botaoPrincipalHref: '#como-funciona',
-    botaoSecundario: 'Saiba mais',
-  },
-  laptop: {
-    ariaLabel:
-      'Notebook metálico com o painel Benchmark e o fluxo de reparo sugerido para revisão.',
-    barraLateral: [
-      { texto: 'Painel', icone: LayoutDashboard },
-      { texto: 'Reparos sugeridos', icone: Wrench },
-      { texto: 'Benchmark', icone: BarChart3 },
-    ],
-    titulo: 'Benchmark',
-    subtitulo: 'Teste. Repare. Compare.',
-    aviso: 'Reparo sugerido para revisão',
-    seloIlustracao: 'Ilustração',
+    conserto: {
+      acao: 'clicar em',
+      antigo: '#exportar',
+      novo: 'botão “Exportar em PDF”',
+      salvo: 'endereço salvo no teste',
+      quebrou: 'parou de funcionar',
+      sugerido: 'conserto sugerido',
+      descricao:
+        'Exemplo: o teste clicava em #exportar, que parou de funcionar. O conserto sugerido é clicar no botão “Exportar em PDF”.',
+    },
+    animacao: {
+      descricao:
+        'Pontos espalhados se juntam e formam o símbolo do Benchmark. A última peça, verde, se encaixa no fim, como um teste consertado.',
+    },
   },
   comoFunciona: {
     id: 'como-funciona',
-    titulo: 'Como funciona?',
-    subtitulo: 'Um motor de reparo em 4 camadas para recuperar seus testes',
-    camadas: [
-      {
-        numero: 1,
-        titulo: 'Seletor salvo',
-        descricao: 'Tenta o seletor que você já usou.',
-        icone: Database,
-      },
-      {
-        numero: 2,
-        titulo: 'Similaridade',
-        descricao: 'Busca elementos semelhantes na página.',
-        icone: Search,
-      },
-      {
-        numero: 3,
-        titulo: 'IA (opcional)',
-        descricao: 'Usa inteligência artificial para encontrar o elemento.',
-        icone: Cpu,
-      },
-      {
-        numero: 4,
-        titulo: 'Pessoa',
-        descricao: 'Por fim, sugere para você revisar.',
-        icone: User,
-      },
-    ] satisfies Camada[],
   },
   beneficios: {
     id: 'beneficios',
-    titulo: 'Benefícios',
-    itens: [
-      {
-        titulo: 'Reparo inteligente',
-        descricao: 'Detecta falhas e sugere correções em 4 camadas.',
-        icone: Zap,
-      },
-      {
-        titulo: 'Benchmark real',
-        descricao: 'Compare resultados com dados confiáveis.',
-        icone: BarChart3,
-      },
-      {
-        titulo: 'Mostra os erros também',
-        descricao:
-          'Registra quando o reparo passou no elemento errado, o pior caso.',
-        icone: ShieldCheck,
-      },
-      {
-        titulo: 'Código aberto',
-        descricao: 'Código aberto e transparente.',
-        icone: Code2,
-      },
-    ] satisfies Beneficio[],
   },
   rodape: {
     tituloAcessivel: 'Links e informações do Benchmark',
@@ -158,10 +78,10 @@ export const conteudoLanding = {
   },
   painel: {
     titulo: 'Painel em construção',
+    descricao:
+      'Aqui vão aparecer as execuções, os reparos sugeridos e o gráfico do benchmark.',
     voltar: 'Voltar para a página inicial',
   },
 } as const
 
 export const linksDoMenu = conteudoLanding.nav.itens
-export const camadas = conteudoLanding.comoFunciona.camadas
-export const beneficios = conteudoLanding.beneficios.itens

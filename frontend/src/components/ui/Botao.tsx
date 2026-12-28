@@ -8,9 +8,9 @@ type BotaoProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 const variantes: Record<VarianteBotao, string> = {
   principal:
-    'border border-accent/40 bg-gradient-to-r from-accent-600 to-accent-700 text-text shadow-[0_10px_28px_rgba(39,217,180,0.22)] hover:border-accent/70 hover:brightness-110',
+    'border border-mark bg-mark text-bg-950 hover:border-text hover:bg-text',
   contornado:
-    'border border-text-muted/35 bg-bg-800/40 text-text hover:border-accent hover:bg-accent/10',
+    'border border-text-muted/45 bg-bg-900 text-text hover:border-text hover:bg-bg-800',
 }
 
 function Botao({
@@ -20,7 +20,7 @@ function Botao({
 }: BotaoProps) {
   return (
     <a
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-[15px] font-semibold motion-safe:transition-all focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent ${variantes[variante]} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 py-2.5 text-[15px] font-semibold motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-mark ${variantes[variante]} ${className}`}
       {...props}
     />
   )

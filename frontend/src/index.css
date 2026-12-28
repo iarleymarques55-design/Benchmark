@@ -1,37 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-950: #021517;
-  --color-bg-900: #031E20;
-  --color-bg-800: #082C2D;
+  --color-bg-950: #011214;
+  --color-bg-900: #02191C;
+  --color-bg-800: #06262A;
   --color-footer: #021315;
+  --color-divider: #1D5D5A;
   --color-accent: #27D9B4;
   --color-accent-300: #7DF0D7;
-  --color-accent-600: #0F7B6C;
-  --color-accent-700: #0B6357;
-  --color-card: #082C2D;
-  --color-card-border: #1C4E50;
-  --color-panel: #073234;
-  --color-panel-border: #195E5B;
-  --color-divider: #1D5D5A;
+  --color-mark: #2BD576;
+  --color-mark-dark: #0B8F4A;
+  --color-mark-warm: #FF9A3D;
+  --color-mark-error: #FF6B5E;
+  --color-screen: #EDF2F4;
   --color-text: #F4F8F7;
   --color-text-muted: #B8CECC;
-  --color-screen: #EDF2F4;
-  --color-sidebar: #07191E;
-  --color-screen-ink: #102A30;
-  --color-screen-muted: #4A666D;
-  --color-screen-highlight: #CBECE5;
-  --color-alert: #F9D9DD;
-  --color-alert-ink: #D93848;
 
   --color-brand: #0F7B6C;
-  --color-brand-dark: #09584E;
-  --color-brand-light: #E4F5F1;
   --color-ink: #102A32;
   --color-muted: #4C6569;
-  --color-canvas: #FCFEFD;
-  --color-line: #D8E4E1;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Figtree", sans-serif;
+  --font-tecnica: "IBM Plex Sans", sans-serif;
 }
 
 :root {
@@ -57,6 +46,10 @@ body {
   color: var(--color-text);
 }
 
+p {
+  text-wrap: pretty;
+}
+
 #root {
   min-height: 100vh;
 }
@@ -67,25 +60,12 @@ body {
   }
 }
 
-@keyframes orbit-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
+/* Rodapé: tons e fonte do desenho original. */
+.corpo-original {
+  --color-bg-950: #021517;
+  --color-bg-900: #031E20;
+  --color-bg-800: #082C2D;
+  font-family: "Inter", sans-serif;
 }
 
 @keyframes float-subtle {
@@ -98,23 +78,11 @@ body {
   }
 }
 
-.landing-orbit-slow {
-  animation: orbit-slow 24s linear infinite;
-  transform-origin: center;
-}
-
-.landing-pulse-glow {
-  animation: pulse-glow 3.6s ease-in-out infinite;
-  transform-origin: center;
-}
-
 .landing-float-subtle {
   animation: float-subtle 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing-orbit-slow,
-  .landing-pulse-glow,
   .landing-float-subtle {
     animation: none;
   }

@@ -1,0 +1,22 @@
+# Local Python environments and caches
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+**/.cache/
+
+# Local secrets and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials.json
+service-account*.json
+
+# Ditto source checkout is a local reference, not part of the benchmark repo
+/ditto-código_fonte/

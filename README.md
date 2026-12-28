@@ -1,4 +1,4 @@
-# Benchmark
+﻿# Benchmark
 
 > Testes automatizados de interface que se consertam sozinhos quando o site muda, com um benchmark reproduzível que mede os acertos **e** os erros.
 
@@ -110,46 +110,43 @@ benchmark-self-healing-tests/
 
 ## Como rodar com Docker
 
-**Pré-requisito:** Docker com Docker Compose instalado.
+**Pré-requisito:** Docker Desktop instalado e iniciado.
 
-```bash
-git clone https://github.com/<seu-usuario>/benchmark-self-healing-tests.git
-cd benchmark-self-healing-tests
-cp .env.example .env        # edite os valores, principalmente as senhas
+Na raiz do projeto:
+
+```powershell
 docker compose up --build
 ```
 
 | Serviço | Endereço |
 |---|---|
-| Painel | http://localhost:5173 |
-| API | http://localhost:8000 |
-| Documentação da API | http://localhost:8000/docs |
-| PostgreSQL | localhost:5432 |
+| API | http://127.0.0.1:8000 |
+| Swagger | http://127.0.0.1:8000/docs |
+| Health | http://127.0.0.1:8000/health |
+
+O Compose atual inicia somente a API existente. Frontend, PostgreSQL, worker e portal ainda não foram integrados ao Compose.
 
 Comandos úteis:
 
-```bash
-docker compose up --build -d       # sobe em segundo plano
-docker compose logs -f backend     # acompanha os logs de um serviço
-docker compose ps                  # mostra o estado dos serviços
-docker compose down                # para tudo e mantém os dados
-docker compose down -v             # CUIDADO: para tudo e APAGA o banco
+```powershell
+docker compose up --build -d
+docker compose logs -f api
+docker compose ps
+docker compose down
 ```
-
 ## Como rodar sem Docker
 
-Precisa de Python 3.12+, Node 22+ e um PostgreSQL rodando. Aponte `DATABASE_URL` para o seu banco local.
+Precisa de Python 3.12+, Node 22+ e um PostgreSQL rodando para a API completa. Aponte `DATABASE_URL` para o seu banco local. A API ainda está sendo montada; por enquanto, use os comandos de teste abaixo.
 
-**Backend**
+**Backend (PowerShell, a partir da raiz do repositório)**
 
 ```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate         # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
+& 'C:\Users\iarle\AppData\Local\Python\bin\python.exe' -m venv backend\.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt -r backend\requirements-dev.txt
+backend\.venv\Scripts\python.exe -m pytest backend -q
 ```
+
+Não é preciso ativar o ambiente virtual. Os testes carregam valores falsos de `backend/.env.example`; não crie um arquivo `.env`.
 
 **Frontend**
 
@@ -161,17 +158,21 @@ npm run dev
 
 ## Variáveis de ambiente
 
-Copie `.env.example` para `.env`. **Nunca** envie o `.env` para o repositório.
+`backend/.env.example` contém apenas valores falsos. Não crie nem envie um `.env`; forneça valores reais como variáveis de ambiente quando a aplicação estiver pronta.
 
 | Variável | Descrição | Exemplo |
 |---|---|---|
-| `POSTGRES_USER` | Usuário do banco | `ditto` |
-| `POSTGRES_PASSWORD` | Senha do banco (use uma forte) | |
-| `POSTGRES_DB` | Nome do banco | `ditto_heal` |
-| `DATABASE_URL` | Conexão do backend. Dentro do Docker o host é `db` | `postgresql+psycopg://ditto:SENHA@db:5432/ditto_heal` |
-| `SECRET_KEY` | Chave de assinatura da API | gere uma aleatória |
-| `LLM_API_KEY` | Chave do provedor de IA (camada 3, opcional) | |
-| `VITE_API_URL` | Endereço da API visto pelo navegador | `http://localhost:8000` |
+| `DATABASE_URL` | Conexão do backend; o exemplo usa credenciais falsas | `postgresql+psycopg://usuario:troque-esta-senha@db:5432/benchmark` |
+| `PORTAL_URL` | Endereço do portal falso para o worker | `http://portal:8001` |
+| `API_CORS_ORIGINS` | Origens permitidas para o painel | `http://localhost:5173` |
+| `AI_ENABLED` | Liga a camada de IA; desligada por padrão | `false` |
+| `AI_PROVIDER` | Provedor configurado para a camada de IA | `groq` |
+| `AI_BASE_URL` | Sobrescreve o endpoint padrão do provedor, se necessário | vazio |
+| `AI_API_KEY` | Chave do provedor de IA (opcional) | |
+| `AI_MODEL` | Modelo do provedor de IA | |
+| `WORKER_CONCURRENCY` | Workers em paralelo | `2` |
+| `STEP_TIMEOUT_MS` | Timeout padrão de operação no motor | `15000` |
+| `JWT_SECRET`, `FERNET_KEYS` | Valores falsos temporários exigidos pelo config do Ditto copiado | não usar fora dos testes locais |
 
 ## Benchmark
 
@@ -219,8 +220,8 @@ Limitação conhecida: o site de teste é do próprio autor. Por isso a lista de
 ## Testes
 
 ```bash
-# backend
-docker compose exec backend pytest
+# backend (a partir da raiz do repositório)
+backend\.venv\Scripts\python.exe -m pytest backend -q
 
 # frontend
 cd frontend
@@ -256,3 +257,4 @@ O motor de reparo é adaptado de um projeto anterior do autor, o **Ditto**.
 **Autor:** `[seu nome]` · `[LinkedIn]` · `[GitHub]`
 
 **Licença:** `[definir, por exemplo MIT]`
+
